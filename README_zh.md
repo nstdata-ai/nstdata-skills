@@ -2,7 +2,83 @@
 
 [English](README.md)
 
-在支持 Agent Skills 的客户端中，通过 Nstdata Crawl MCP 获取网页内容。
+用自然语言调用 Nstdata Crawl MCP，读取网页、追踪竞品套餐、核对财报或审查网站 SEO。下方 17 个工作流均可单独安装。
+
+## 已连上云 MCP？手动补装 skills
+
+如果 Agent 已能通过 `https://mcp.nstdata.io/crawl` 抓取网页，就可以直接补装。连接云 MCP 提供抓取工具，安装 skills 会让 Agent 学会使用这些工具完成具体任务。沿用当前连接和授权即可。
+
+在装有 Node.js 24 和 Git 的电脑上运行以下命令，为当前用户的 Codex **按需选择**工作流。已经连上 MCP 的用户可以跳过安装器中的 `nstdata-mcp-onboarding`。
+
+```sh
+npx skills add nstdata-ai/nstdata-skills --agent codex --global
+```
+
+Cursor 用户将 `--agent codex` 换成 `--agent cursor`，Claude Code 用户换成 `--agent claude-code`。只在当前项目使用时，在该项目目录运行并去掉 `--global`。
+
+**只补一个 skill** 时，可以按名称安装。下面以 SEO 检查为例。
+
+```sh
+npx skills add nstdata-ai/nstdata-skills --agent codex --global --skill nstdata-seo-audit --yes
+```
+
+<details>
+<summary>一次安装全部 17 个工作流</summary>
+
+```sh
+npx skills add nstdata-ai/nstdata-skills --agent codex --global --yes \
+  --skill nstdata-web-scraping nstdata-build-crawl nstdata-read-docs \
+  nstdata-docs-export nstdata-seo-audit nstdata-brand-assets \
+  nstdata-regional-page-check nstdata-pricing-changes nstdata-product-scout \
+  nstdata-news-coverage nstdata-changelog-digest nstdata-markets-and-filings \
+  nstdata-video-transcripts nstdata-find-leads nstdata-business-contacts \
+  nstdata-job-postings nstdata-store-locations
+```
+
+</details>
+
+也可手动复制文件。在 GitHub 选择 **Code → Download ZIP**，解压后把需要的整个 `nstdata-…/` 工作流目录（含 `SKILL.md`、随附脚本和素材）复制到项目中。Codex 和 Cursor 使用 `.agents/skills/`，Claude Code 使用 `.claude/skills/`。
+
+开一个新对话，输入“用 Nstdata 检查 https://example.com/ 的标题、描述和 H1，附上页面证据。” 需要以后新增的工作流时，重新打开选择器。
+
+## 工作流目录
+
+### 网页与开发文档
+
+| Skill | 用途 |
+| --- | --- |
+| [nstdata-web-scraping](nstdata-web-scraping/SKILL.md) | 读取单页 Markdown 或抓取指定栏目，可凭任务 ID 接续。 |
+| [nstdata-build-crawl](nstdata-build-crawl/SKILL.md) | 为应用接入 URL 转 Markdown，处理异步任务和长正文续读。 |
+| [nstdata-read-docs](nstdata-read-docs/SKILL.md) | 从指定版本的官方文档查参数、代码示例和原文。 |
+| [nstdata-docs-export](nstdata-docs-export/SKILL.md) | 把文档栏目导出为本地 Markdown，并附原始页面清单。 |
+
+### 网站检查与产品对比
+
+| Skill | 用途 |
+| --- | --- |
+| [nstdata-seo-audit](nstdata-seo-audit/SKILL.md) | 检查标题、描述、H1、canonical 和站内链接，给出逐页证据和修改建议。 |
+| [nstdata-brand-assets](nstdata-brand-assets/SKILL.md) | 从企业官网提取 Logo、配色和字体，保留素材出处。 |
+| [nstdata-regional-page-check](nstdata-regional-page-check/SKILL.md) | 对比同一网址在不同市场展示的语言、货币和优惠。 |
+| [nstdata-pricing-changes](nstdata-pricing-changes/SKILL.md) | 保存 SaaS 定价基线，复查时逐项对比套餐价格和额度。 |
+| [nstdata-product-scout](nstdata-product-scout/SKILL.md) | 比较商品版本或不同地区的售价，下载 HTML 比价报告。 |
+
+### 新闻、产品更新与财报
+
+| Skill | 用途 |
+| --- | --- |
+| [nstdata-news-coverage](nstdata-news-coverage/SKILL.md) | 汇总指定时段的新闻，按日期排序、去重并附原文。 |
+| [nstdata-changelog-digest](nstdata-changelog-digest/SKILL.md) | 从官方更新日志整理指定时段的版本变化和影响。 |
+| [nstdata-markets-and-filings](nstdata-markets-and-filings/SKILL.md) | 用同季度的官方财报比较营收、净利润和同比变化。 |
+| [nstdata-video-transcripts](nstdata-video-transcripts/SKILL.md) | 从已发布的逐字稿中定位原话，在有时间信息时附上时间点。 |
+
+### 公司、招聘与门店
+
+| Skill | 用途 |
+| --- | --- |
+| [nstdata-find-leads](nstdata-find-leads/SKILL.md) | 从目标公司官网查找具名负责人、职位和已公开的商务联系渠道。 |
+| [nstdata-business-contacts](nstdata-business-contacts/SKILL.md) | 查找销售、合作或媒体团队公开的邮箱、电话或联系表单。 |
+| [nstdata-job-postings](nstdata-job-postings/SKILL.md) | 按岗位和地点筛选招聘信息，到职位详情核对远程办公条件。 |
+| [nstdata-store-locations](nstdata-store-locations/SKILL.md) | 按城市列出品牌门店的地址、营业时间和官网标注的节假日例外。 |
 
 ## 跨市场商品查价
 
@@ -101,7 +177,7 @@ Cursor 已验证标准安装和单页抓取／正文读取工作流。Claude Cod
 
 ## Claude Remote 插件
 
-[Nstdata Crawl 插件](plugins/nstdata-crawl/README.md) 将现有 Skill 与托管 OAuth 连接组合，
+[Nstdata Crawl 插件](plugins/nstdata-crawl/README.md) 将 `nstdata-web-scraping` 和托管 OAuth 连接组合，
 用于 Claude chat、Cowork 和 Claude Code。它复用同一套指令，需要有可用额度的 Nstdata 账号。
 本地检出测试见[插件设置](CONTRIBUTING.md#claude-remote-plugin)。
 请选择插件或单独配置的 Crawl 连接，避免重复工具。
