@@ -6,7 +6,26 @@ Use Nstdata Crawl MCP to read websites, track competitor pricing, compare financ
 
 ## Install skills
 
-If your agent can already fetch a page through `https://mcp.nstdata.io/crawl`, use your existing connection and authorization. New to hosted Crawl? Start with the [connection guide](#connect-hosted-mcp-with-a-prompt).
+### Already connected to hosted MCP? Install all 17 skills with one prompt
+
+If you can already fetch a page with Nstdata Crawl MCP, paste this into a Cursor, Claude Code or Codex chat that can run terminal commands. A global install makes the skills available across projects for your user account.
+
+```text
+I already use Nstdata Crawl MCP. Follow the “Install all 17 workflows without prompts” section in
+https://github.com/nstdata-ai/nstdata-skills/blob/main/README.md
+Set --agent to my current client and run the global install. Skip the connection helper and reuse
+my existing connection and authorization. List this client’s global skills and check all 17 names.
+```
+
+After installation, open a new chat and try this SEO check.
+
+```text
+Use Nstdata to audit the Sphinx tutorial at https://www.sphinx-doc.org/en/master/tutorial/.
+Check the title, meta description, H1 and canonical, and follow one internal link.
+Show the page evidence and suggest any edits worth making.
+```
+
+If this is your first time using hosted MCP, start with the [connection guide](#connect-hosted-mcp-with-a-prompt).
 
 For command-line installation, use Git and Node.js **22.20.0 or later**. We recommend Node.js 24. The examples target Cursor. For Codex or Claude Code, replace `--agent cursor` with `--agent codex` or `--agent claude-code` in each command. [Installer requirements](https://github.com/vercel-labs/skills)
 
