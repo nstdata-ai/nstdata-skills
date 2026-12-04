@@ -4,29 +4,51 @@
 
 用自然语言调用 Nstdata Crawl MCP，读取网页、追踪竞品套餐、核对财报或审查网站 SEO。下方 17 个工作流均可单独安装。
 
-## 已连上云 MCP？手动补装 skills
+## 安装 skills
 
-如果 Agent 已能通过 `https://mcp.nstdata.io/crawl` 抓取网页，就可以直接补装。连接云 MCP 提供抓取工具，安装 skills 会让 Agent 学会使用这些工具完成具体任务。沿用当前连接和授权即可。
+如果你的 Agent 已经能通过 `https://mcp.nstdata.io/crawl` 抓取网页，可以直接复用现有连接和授权。第一次使用云 MCP，请先看[云 MCP 接入说明](#用一句话接入云托管-mcp)。
 
-在装有 Node.js 24 和 Git 的电脑上运行以下命令，为当前用户的 Codex **按需选择**工作流。已经连上 MCP 的用户可以跳过安装器中的 `nstdata-mcp-onboarding`。
+命令行安装需要 Git 和 **Node.js 22.20.0 或更高版本**，推荐 Node.js 24。下文以 Cursor 为例。使用 Codex 或 Claude Code 时，把每条命令里的 `--agent cursor` 换成 `--agent codex` 或 `--agent claude-code`。[安装器要求](https://github.com/vercel-labs/skills)
 
-```sh
-npx skills add nstdata-ai/nstdata-skills --agent codex --global
-```
+### 在终端自己选择
 
-Cursor 用户将 `--agent codex` 换成 `--agent cursor`，Claude Code 用户换成 `--agent claude-code`。只在当前项目使用时，在该项目目录运行并去掉 `--global`。
-
-**只补一个 skill** 时，可以按名称安装。下面以 SEO 检查为例。
+在能用键盘选择菜单的终端中运行下面的命令。这条命令会为当前用户全局安装，多个项目都可使用。只想装进一个项目时，先进入项目根目录，去掉 `--global`，若提示选择范围则选 **Project**。
 
 ```sh
-npx skills add nstdata-ai/nstdata-skills --agent codex --global --skill nstdata-seo-audit --yes
+npx skills add nstdata-ai/nstdata-skills --agent cursor --global
 ```
+
+用方向键移动、空格勾选、回车确认。菜单共 **18 项**，包括 17 个工作流和 1 个接入引导 `nstdata-mcp-onboarding`。已经连上云 MCP 的用户可跳过接入引导。若安装器另外推荐 `find-skills`，只想安装已勾选内容时选 **No**。
+
+### 让 AI 直接安装
+
+把下面的话发给能运行终端命令的 AI。写清技能名、客户端和安装范围，AI 就可以直接运行对应命令。
+
+> 请从 `nstdata-ai/nstdata-skills` 给当前项目的 Cursor 安装 `nstdata-web-scraping`。用 `--skill` 指定技能并加上 `--yes`，装完列出项目技能，确认能看到这个名字。沿用我现有的云 MCP 连接。
+
+**只装到当前项目** · 在项目根目录运行以下两条命令。第二条的输出应包含 `nstdata-web-scraping`。
+
+```sh
+npx -y skills add nstdata-ai/nstdata-skills --agent cursor --skill nstdata-web-scraping -y
+npx -y skills list --agent cursor
+```
+
+**全局安装** · 希望当前用户的多个项目都能使用时，安装和验证都加 `--global`。
+
+```sh
+npx -y skills add nstdata-ai/nstdata-skills --agent cursor --global --skill nstdata-web-scraping -y
+npx -y skills list --agent cursor --global
+```
+
+要安装其他工作流，把 `nstdata-web-scraping` 换成目录里的技能名即可。前面的 `-y` 允许 `npx` 获取安装器，安装命令末尾的 `-y`（也可写作 `--yes`）确认安装指定技能。AI 无需打开交互菜单。
 
 <details>
-<summary>一次安装全部 17 个工作流</summary>
+<summary>免交互安装全部 17 个工作流</summary>
+
+这条 Shell 命令会给 Cursor 全局安装 17 个工作流。只安装到项目时，在项目根目录运行并去掉 `--global`。完成后用上方对应范围的列表命令核对名称。
 
 ```sh
-npx skills add nstdata-ai/nstdata-skills --agent codex --global --yes \
+npx -y skills add nstdata-ai/nstdata-skills --agent cursor --global --yes \
   --skill nstdata-web-scraping nstdata-build-crawl nstdata-read-docs \
   nstdata-docs-export nstdata-seo-audit nstdata-brand-assets \
   nstdata-regional-page-check nstdata-pricing-changes nstdata-product-scout \
@@ -37,9 +59,9 @@ npx skills add nstdata-ai/nstdata-skills --agent codex --global --yes \
 
 </details>
 
-也可手动复制文件。在 GitHub 选择 **Code → Download ZIP**，解压后把需要的整个 `nstdata-…/` 工作流目录（含 `SKILL.md`、随附脚本和素材）复制到项目中。Codex 和 Cursor 使用 `.agents/skills/`，Claude Code 使用 `.claude/skills/`。
+**手动复制 ZIP** · 这种方式无需 Node.js 或 Git。在 GitHub 选择 **Code → Download ZIP**，解压后将整个工作流目录连同脚本、素材复制到项目的 `.agents/skills/`（Codex、Cursor）或 `.claude/skills/`（Claude Code）。例如，Cursor 项目里应能找到 `.agents/skills/nstdata-web-scraping/SKILL.md`。
 
-开一个新对话，输入“用 Nstdata 检查 https://example.com/ 的标题、描述和 H1，附上页面证据。” 需要以后新增的工作流时，重新打开选择器。
+打开新对话，试试“用 Nstdata 把 https://example.com/ 读成 Markdown”。需要卸载时，使用[与安装范围对应的命令](#更新或移除)。
 
 ## 工作流目录
 
@@ -82,7 +104,7 @@ npx skills add nstdata-ai/nstdata-skills --agent codex --global --yes \
 
 ## 跨市场商品查价
 
-用 Product Scout 比较同一商品在不同市场的售价，或查看同一市场里两个版本的差价。结果保留当地币种、查价时间和商店链接，支持下载英文交互式 HTML 报告。[安装与示例提示词](nstdata-product-scout/README.md) · [黑五查价实例](examples/black-friday/Black-Friday-Price-Watch.md)
+用 Product Scout 比较同一商品在不同市场的售价，或查看同一市场里两个版本的差价。结果保留当地币种、查价时间和商店链接，支持下载英文交互式 HTML 报告。[安装与示例提示词](nstdata-product-scout/README_zh.md) · [黑五查价实例](examples/black-friday/Black-Friday-Price-Watch.md)
 
 ## 用一句话接入云托管 MCP
 
@@ -116,17 +138,9 @@ Skill 提供操作指令，复用你已配置的 Nstdata MCP 和已有授权；�
 
 ## 快速开始
 
-下面的安装命令需要 Node.js 24 和 Git。使用 Skill 需要支持 Agent Skills 的客户端，以及已授权的 Nstdata Crawl MCP 连接。
-
 ### 1. 安装 Skill
 
-在实际使用 Skill 的项目中运行：
-
-```sh
-npx skills add nstdata-ai/nstdata-skills --skill nstdata-web-scraping --agent cursor --yes
-```
-
-Claude Code 将 `--agent cursor` 替换为 `--agent claude-code`。标准 [skills CLI](https://github.com/vercel-labs/skills) 将所选 Skill 安装到当前项目：Cursor 从 `.agents/skills/` 发现 Skill，Claude Code 使用 `.claude/skills/`。
+按[安装步骤](#安装-skills)为你的客户端选择 `nstdata-web-scraping`，并核对已安装列表。
 
 ### 2. 连接 Nstdata MCP
 
@@ -149,11 +163,11 @@ Claude Code 将 `--agent cursor` 替换为 `--agent claude-code`。标准 [skill
 }
 ```
 
-客户端需能找到 Node.js 24 和 `npx`。真实 Token 保存在受保护的本地客户端配置中，不提交版本控制。Claude Code 按其 [MCP 配置说明](https://code.claude.com/docs/en/mcp) 注册同一 stdio 服务。
+上述本地 MCP 服务（`1.0.5`）要求客户端能找到 `npx`，并使用 Node.js 22.x（至少 22.18.0）或 24.x。真实 Token 保存在受保护的本地客户端配置中，不提交版本控制。Claude Code 按其 [MCP 配置说明](https://code.claude.com/docs/en/mcp) 注册同一 stdio 服务。
 
 ### 3. 使用 Skill
 
-开启新的客户端对话，选择 `/nstdata-web-scraping`，例如：
+打开新对话，用自然语言描述任务即可。在 Codex CLI 或 IDE 扩展里，也可以输入 `$nstdata-web-scraping`，或通过 `/skills` 选择技能。[Codex 调用说明](https://developers.openai.com/codex/skills/)
 
 > 将 https://example.com/ 读取为 Markdown。只提交一次；若仅返回 Markdown 引用，使用结果读取工具读取正文。
 
@@ -161,15 +175,21 @@ Agent 使用实际注册的工具 schema，保留来源 URL 和部分结果，�
 
 ## 更新或移除
 
-重新执行安装命令即可更新。自定义修改保留在 Skill 目录之外；旧手动副本的处理见[迁移说明](CONTRIBUTING.md#local-checkout)。
+更新单个技能时，按原来的客户端和范围重新运行指定技能名的安装命令。手动复制 ZIP 的用户可替换为新版目录，自定义内容请另行保存。[手动安装迁移说明](CONTRIBUTING.md#local-checkout)
 
-从当前项目移除该 Skill 的安装：
+**从当前项目卸载** · 在项目根目录执行，第二条命令的项目列表中应已没有该技能。
 
 ```sh
-npx skills remove nstdata-web-scraping --yes
+npx -y skills remove nstdata-web-scraping --agent cursor --yes
+npx -y skills list --agent cursor
 ```
 
-保留其他 Skill 和 MCP 配置。
+**卸载全局安装** · 执行后用全局列表确认该技能已移除。
+
+```sh
+npx -y skills remove nstdata-web-scraping --agent cursor --global --yes
+npx -y skills list --agent cursor --global
+```
 
 ## 客户端兼容性
 
