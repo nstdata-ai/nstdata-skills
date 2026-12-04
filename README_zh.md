@@ -6,7 +6,25 @@
 
 ## 安装 skills
 
-如果你的 Agent 已经能通过 `https://mcp.nstdata.io/crawl` 抓取网页，可以直接复用现有连接和授权。第一次使用云 MCP，请先看[云 MCP 接入说明](#用一句话接入云托管-mcp)。
+### 已连云 MCP？一句话补装 17 个 skills
+
+如果你已经能用 Nstdata Crawl MCP 抓取网页，把下面这段话复制到能运行终端命令的 Cursor、Claude Code 或 Codex 对话框里。全局安装后，当前用户的多个项目都能用。
+
+```text
+我已经连好了 Nstdata Crawl MCP。请按以下 README 中“免交互安装全部 17 个工作流”的命令补装。
+https://github.com/nstdata-ai/nstdata-skills/blob/main/README_zh.md
+把 --agent 设为我当前使用的客户端，直接执行全局安装，跳过接入引导，沿用现有连接和授权。
+装完列出该客户端全局安装的技能，逐个核对这 17 个名称。
+```
+
+装好后，打开新对话，试试这个 SEO 检查。
+
+```text
+用 Nstdata 检查 https://www.sphinx-doc.org/en/master/tutorial/ 的标题、描述、H1 和 canonical，
+再打开一个站内链接确认能否访问。列出页面证据，并说明哪些地方值得修改。
+```
+
+第一次使用云 MCP，可以先按[云 MCP 接入说明](#用一句话接入云托管-mcp)完成授权。
 
 命令行安装需要 Git 和 **Node.js 22.20.0 或更高版本**，推荐 Node.js 24。下文以 Cursor 为例。使用 Codex 或 Claude Code 时，把每条命令里的 `--agent cursor` 换成 `--agent codex` 或 `--agent claude-code`。[安装器要求](https://github.com/vercel-labs/skills)
 
