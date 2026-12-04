@@ -4,29 +4,51 @@
 
 Use Nstdata Crawl MCP to read websites, track competitor pricing, compare financial filings or audit a site’s SEO. Install any of the 17 workflows below in an agent that supports skills.
 
-## Already connected to hosted MCP? Install the skills
+## Install skills
 
-If your agent can already fetch pages through `https://mcp.nstdata.io/crawl`, you can install skills using that connection and its existing authorization. Each skill teaches the agent how to use the Crawl tools for a particular task.
+If your agent can already fetch a page through `https://mcp.nstdata.io/crawl`, use your existing connection and authorization. New to hosted Crawl? Start with the [connection guide](#connect-hosted-mcp-with-a-prompt).
 
-With Node.js 24 and Git installed, run this command to **choose workflows** for your Codex user account. If you already have MCP connected, skip `nstdata-mcp-onboarding` in the picker.
+For command-line installation, use Git and Node.js **22.20.0 or later**. We recommend Node.js 24. The examples target Cursor. For Codex or Claude Code, replace `--agent cursor` with `--agent codex` or `--agent claude-code` in each command. [Installer requirements](https://github.com/vercel-labs/skills)
 
-```sh
-npx skills add nstdata-ai/nstdata-skills --agent codex --global
-```
+### Choose skills yourself in a terminal
 
-For Cursor, replace `--agent codex` with `--agent cursor`. For Claude Code, use `--agent claude-code`. To install for a single project, run the command there and omit `--global`.
-
-**To install a single skill**, select it by name. For example, to add SEO auditing, run
+Run the picker in an interactive terminal. The command below installs for your user account across projects. To install in one project, open its root directory, omit `--global` and choose **Project** if prompted.
 
 ```sh
-npx skills add nstdata-ai/nstdata-skills --agent codex --global --skill nstdata-seo-audit --yes
+npx skills add nstdata-ai/nstdata-skills --agent cursor --global
 ```
+
+Use the arrow keys to highlight a workflow, Space to select it and Enter to confirm. The picker lists the **17 workflows** plus one connection helper (18 entries in total), `nstdata-mcp-onboarding`. If you already use hosted MCP, you can skip the helper. If the installer also offers the optional `find-skills` skill, choose **No** to keep just your selections.
+
+### Have your AI install a skill directly
+
+Paste this request into an agent that can run shell commands. Give it the skill name, client and installation scope.
+
+> Install `nstdata-web-scraping` from `nstdata-ai/nstdata-skills` for Cursor in this project. Run the install with `--skill` and `--yes`, then list project skills and confirm the name appears. Reuse my hosted MCP connection.
+
+**Current project** · Run both commands from the project root. The second command should list `nstdata-web-scraping`.
+
+```sh
+npx -y skills add nstdata-ai/nstdata-skills --agent cursor --skill nstdata-web-scraping -y
+npx -y skills list --agent cursor
+```
+
+**Global** · To use the skill across projects for this user, install and verify with `--global` on both commands.
+
+```sh
+npx -y skills add nstdata-ai/nstdata-skills --agent cursor --global --skill nstdata-web-scraping -y
+npx -y skills list --agent cursor --global
+```
+
+To install another workflow, replace `nstdata-web-scraping` with its name from the catalog. The first `-y` lets `npx` fetch the installer. The final `-y` (also spelled `--yes`) confirms the named skill installation. These commands also work when an agent has no interactive terminal.
 
 <details>
-<summary>Install all 17 workflows in one command</summary>
+<summary>Install all 17 workflows without prompts</summary>
+
+This shell command installs globally for Cursor. For a project install, run it in the project root and omit `--global`. Use the matching list command above to verify the names.
 
 ```sh
-npx skills add nstdata-ai/nstdata-skills --agent codex --global --yes \
+npx -y skills add nstdata-ai/nstdata-skills --agent cursor --global --yes \
   --skill nstdata-web-scraping nstdata-build-crawl nstdata-read-docs \
   nstdata-docs-export nstdata-seo-audit nstdata-brand-assets \
   nstdata-regional-page-check nstdata-pricing-changes nstdata-product-scout \
@@ -37,9 +59,9 @@ npx skills add nstdata-ai/nstdata-skills --agent codex --global --yes \
 
 </details>
 
-For a file-only install, choose **Code → Download ZIP** on GitHub. Extract the archive and copy each entire workflow folder (including `SKILL.md` and any scripts or assets) into your project. Use `.agents/skills/` for Codex or Cursor and `.claude/skills/` for Claude Code.
+**Install from a ZIP** · This method requires neither Node.js nor Git. On GitHub choose **Code → Download ZIP**. Extract it, then copy each entire workflow folder, including scripts and assets, into your project’s `.agents/skills/` (Codex or Cursor) or `.claude/skills/` (Claude Code). Verify the file exists, for example `.agents/skills/nstdata-web-scraping/SKILL.md`.
 
-Open a new chat and try “Use Nstdata to check the title, meta description and H1 on https://example.com/ and show the evidence.” Run the picker again when you want to add newly published workflows.
+Open a new chat and try “Use Nstdata to read https://example.com/ as Markdown.” To remove a skill later, use the [command for its installation scope](#update-or-remove).
 
 ## Workflow catalog
 
@@ -116,17 +138,9 @@ The skill supplies instructions. It uses your configured Nstdata MCP server and 
 
 ## Get started
 
-The installer below requires Node.js 24 and Git. Using the skill requires an Agent Skills client and an authorized Nstdata Crawl MCP connection.
-
 ### 1. Install the skill
 
-Run from the project where you want to use it:
-
-```sh
-npx skills add nstdata-ai/nstdata-skills --skill nstdata-web-scraping --agent cursor --yes
-```
-
-For Claude Code, replace `--agent cursor` with `--agent claude-code`. The standard [skills CLI](https://github.com/vercel-labs/skills) installs the selected skill in the current project: Cursor discovers `.agents/skills/`; Claude Code uses `.claude/skills/`.
+Use the [installation instructions](#install-skills) to select `nstdata-web-scraping` for your client and verify it appears in the installed list.
 
 ### 2. Connect Nstdata MCP
 
@@ -149,11 +163,11 @@ For a local server, add this entry to the Cursor project's `.cursor/mcp.json`, p
 }
 ```
 
-The client must be able to find Node.js 24 and `npx`. Keep the real token in protected local client configuration outside version control. For Claude Code, register the same stdio server using its [MCP configuration](https://code.claude.com/docs/en/mcp).
+For this local MCP server (`1.0.5`), the client needs `npx` and either Node.js 22.18+ in the 22.x series or Node.js 24.x. Keep the real token in protected local client configuration outside version control. For Claude Code, register the same stdio server using its [MCP configuration](https://code.claude.com/docs/en/mcp).
 
 ### 3. Use the skill
 
-Start a new client conversation and select `/nstdata-web-scraping`. For example:
+Start a new chat and ask in plain language. In Codex CLI or its IDE extension, you can also type `$nstdata-web-scraping` or pick the skill from `/skills`. [Codex skill invocation](https://developers.openai.com/codex/skills/)
 
 > Retrieve https://example.com/ as Markdown. Submit once; if only a Markdown reference is returned, read it using the result-reading tool.
 
@@ -161,15 +175,21 @@ The agent follows the registered tool schemas, preserves source URLs and partial
 
 ## Update or remove
 
-Rerun the install command to update the skill. Keep local customizations outside its directory. For a previous manual installation, see [migration](CONTRIBUTING.md#local-checkout).
+To update a skill, rerun its named install command for the same client and scope. For a manual ZIP install, replace the folder with the newer copy. Keep custom edits separately. [Manual install migration](CONTRIBUTING.md#local-checkout)
 
-Remove this skill's installations from the current project:
+**Remove from the current project** · Run from the project root, then verify the skill name is gone from that project’s list.
 
 ```sh
-npx skills remove nstdata-web-scraping --yes
+npx -y skills remove nstdata-web-scraping --agent cursor --yes
+npx -y skills list --agent cursor
 ```
 
-Other skills and MCP configuration are preserved.
+**Remove a global installation** · Use the global list to verify removal.
+
+```sh
+npx -y skills remove nstdata-web-scraping --agent cursor --global --yes
+npx -y skills list --agent cursor --global
+```
 
 ## Client compatibility
 
