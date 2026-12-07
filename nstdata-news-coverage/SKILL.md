@@ -1,6 +1,6 @@
 ---
 name: nstdata-news-coverage
-description: Build a dated news digest from official company newsrooms using Nstdata Crawl MCP. Use for requests such as “汇总两家竞品上个月发布的新闻”, weekly announcement roundups, or a list of product and company news with original links. Verify publication dates, merge duplicate coverage and sort newest first.
+description: Build a dated news digest from official company newsrooms using Nstdata Crawl MCP. Use for requests such as a roundup of last month’s news from two competitors, weekly announcement roundups, or a list of product and company news with original links. Verify publication dates, merge duplicate coverage and sort newest first.
 license: MIT
 ---
 

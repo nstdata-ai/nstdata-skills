@@ -1,6 +1,6 @@
 ---
 name: nstdata-markets-and-filings
-description: Use Nstdata Crawl MCP to read official public-company filings and compare reported results. Use for questions such as “比较两家同行上季营收、净利润和同比”, finding the source of a reported number, or checking a dated market figure against an issuer or exchange page. Return the period, units, calculation basis and direct source links.
+description: Use Nstdata Crawl MCP to read official public-company filings and compare reported results. Use for questions such as comparing two industry peers’ revenue, net income and year-over-year changes for the same quarter, finding the source of a reported number, or checking a dated market figure against an issuer or exchange page. Return the period, units, calculation basis and direct source links.
 license: MIT
 ---
 

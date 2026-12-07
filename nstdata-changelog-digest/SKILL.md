@@ -1,6 +1,6 @@
 ---
 name: nstdata-changelog-digest
-description: Summarize published product updates from official changelogs and release notes using Nstdata Crawl MCP. Use for requests like “这个产品最近更新了什么”, release roundups for a date range, or a competitor’s latest launches. Return dated highlights, affected users when evident, and source links.
+description: Summarize published product updates from official changelogs and release notes using Nstdata Crawl MCP. Use for requests like recent changes to a product, release roundups for a date range, or a competitor’s latest launches. Return dated highlights, affected users when evident, and source links.
 license: MIT
 ---
 

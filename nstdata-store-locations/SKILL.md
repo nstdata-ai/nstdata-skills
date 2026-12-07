@@ -1,6 +1,6 @@
 ---
 name: nstdata-store-locations
-description: Find a brand's physical stores in a city or district using Nstdata Crawl MCP. Use for requests like “列出上海门店的地址、周日营业时间和节假日例外”. Return official branch links, opening hours for the requested day, and the scope and dates of any published exceptions.
+description: Find a brand's physical stores in a city or district using Nstdata Crawl MCP. Use for requests like listing Shanghai store addresses, Sunday hours and holiday exceptions. Return official branch links, opening hours for the requested day, and the scope and dates of any published exceptions.
 license: MIT
 ---
 
