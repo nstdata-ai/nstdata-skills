@@ -1,6 +1,6 @@
 ---
 name: nstdata-read-docs
-description: Answer setup, configuration and API compatibility questions from version-matched official developer documentation using Nstdata Crawl MCP. Use for requests like “这个版本里参数怎么配”, a minimal code example for a specific SDK, or what to change when upgrading. Return the version, the setting and the official section that supports it.
+description: Answer setup, configuration and API compatibility questions from version-matched official developer documentation using Nstdata Crawl MCP. Use for requests like configuring a parameter in a specific version, a minimal code example for a specific SDK, or what to change when upgrading. Return the version, the setting and the official section that supports it.
 license: MIT
 ---
 

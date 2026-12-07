@@ -1,6 +1,6 @@
 ---
 name: nstdata-video-transcripts
-description: Use Nstdata Crawl MCP to read a published video or podcast transcript or caption track. Use for requests like “这段视频里怎么解释这个问题？给我原话和时间点”, episode summaries, or finding where a speaker mentioned a topic. Cite the publisher’s text, with timestamps and speakers when the source supplies them.
+description: Use Nstdata Crawl MCP to read a published video or podcast transcript or caption track. Use for requests like finding a speaker’s exact explanation with a timestamp, episode summaries, or finding where a speaker mentioned a topic. Cite the publisher’s text, with timestamps and speakers when the source supplies them.
 license: MIT
 ---
 

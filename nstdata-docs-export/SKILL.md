@@ -6,7 +6,7 @@ license: MIT
 
 # Nstdata Docs Export
 
-Deliver one readable Markdown file per retrieved article, an offline index, and a manifest connecting every export decision to its source. Preserve the article language and formatting. A request such as “把这个帮助中心的退款栏目导出来给客服用” should produce files.
+Deliver one readable Markdown file per retrieved article, an offline index, and a manifest connecting every export decision to its source. Preserve the article language and formatting. A request such as “Export the refunds section of this help center for our support team” should produce files.
 
 ## Select the pages
 

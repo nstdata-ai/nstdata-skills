@@ -1,6 +1,6 @@
 ---
 name: nstdata-find-leads
-description: Find professionals at companies matching a target industry, geography and role using Nstdata Crawl MCP and official company websites. Use for requests such as “找五家美国电商 SaaS 的商务合作负责人”. Return names, exact titles, evidence of fit and any requested published business contact routes, with missing fields identified.
+description: Find professionals at companies matching a target industry, geography and role using Nstdata Crawl MCP and official company websites. Use for requests such as finding partnership leads at five US ecommerce SaaS companies. Return names, exact titles, evidence of fit and any requested published business contact routes, with missing fields identified.
 license: MIT
 ---
 

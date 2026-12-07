@@ -6,7 +6,7 @@ license: MIT
 
 # Build URL-to-Markdown into an application
 
-Deliver a working change at the application's normal entry point, with a reproducible check. Use Nstdata Crawl MCP for live retrieval. The user may say “给我的服务加一个 URL 转 Markdown 接口，超时后继续取结果.”
+Deliver a working change at the application's normal entry point, with a reproducible check. Use Nstdata Crawl MCP for live retrieval. The user may say “Add a URL-to-Markdown endpoint to my service and resume fetching the result after a timeout.”
 
 ## Connect the application
 

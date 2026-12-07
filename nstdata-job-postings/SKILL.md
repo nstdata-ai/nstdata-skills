@@ -1,6 +1,6 @@
 ---
 name: nstdata-job-postings
-description: Find and screen vacancies from company careers pages and public job boards using Nstdata Crawl MCP. Use for requests like “找能全球远程的 Python 岗位” or “which listed roles match my location and contract type?” Return a shortlist with role-specific evidence and application or detail links.
+description: Find and screen vacancies from company careers pages and public job boards using Nstdata Crawl MCP. Use for requests like “Which Python jobs allow remote work from anywhere?” or “which listed roles match my location and contract type?” Return a shortlist with role-specific evidence and application or detail links.
 license: MIT
 ---
 

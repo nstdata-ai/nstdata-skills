@@ -1,6 +1,6 @@
 ---
 name: nstdata-business-contacts
-description: Find published departmental email addresses, business phone numbers and contact forms on organizations’ official websites using Nstdata Crawl MCP. Use for requests such as “找这家公司的媒体或商务合作入口” or “which of these vendors publishes a sales contact?” Return a source link for each contact and preserve the order of supplied website lists.
+description: Find published departmental email addresses, business phone numbers and contact forms on organizations’ official websites using Nstdata Crawl MCP. Use for requests such as “How can I contact this company about press or partnerships?” or “which of these vendors publishes a sales contact?” Return a source link for each contact and preserve the order of supplied website lists.
 license: MIT
 ---
 
