@@ -14,6 +14,7 @@ Use Nstdata Crawl MCP to scrape a page, crawl a site section, render dynamic con
 | --- | --- |
 | Single-page scrape | Fetch one URL synchronously or submit it asynchronously and retrieve the result by task ID. For several known URLs, submit one job per URL and run them concurrently within the service limits. |
 | Site-wide crawl | Follow internal links from a seed URL. Bound the crawl with `maxDepth`, `maxPages`, `includeUrls` and `excludeUrls`, then check progress and page through the results using the returned cursor. |
+| In-site link discovery | Request the `links` format to extract links from a known page. To discover pages within a site, start a bounded crawl from its entry URL and read the crawled page URLs with `nstdata_crawl_pages`. |
 | Request settings | Set the proxy exit country or region, supply custom request headers and pass cookies for content the session is authorized to access. |
 | Page interactions | Run actions in order before extraction. Click to expand product specifications, fill a field or scroll to load more items. |
 | Content extraction and cleanup | Use `onlyMainContent` for the main text, `includeTags` and `excludeTags` to filter HTML tags, `targetSelector` to select a region and `removeSelectors` to remove elements such as ads or navigation. |
@@ -21,12 +22,7 @@ Use Nstdata Crawl MCP to scrape a page, crawl a site section, render dynamic con
 | Dynamic rendering | Use `jsRender` to run page JavaScript and wait for a duration or a matching element before extracting dynamically loaded content. |
 | Task scheduling and retries | The Crawl platform schedules concurrent tasks by priority, controls request rates and can retry transient network failures. Set the scrape timeout with `timeout`. Once you have a task ID, use it to check progress instead of submitting the job again. |
 
-### Coming soon
-
-| Capability | Planned use |
-| --- | --- |
-| Site mapping (Map) | Discover page URLs from a site’s entry point so you can choose which pages to scrape. |
-| Web search (Search) | Find relevant web pages by keyword and select results to scrape. |
+**Hosted MCP tool availability.** The hosted Crawl MCP currently has no standalone Map tool for listing URLs without crawling pages, or Search tool for finding pages across the web by keyword.
 
 ## Connect hosted MCP with a prompt
 
