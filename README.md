@@ -2,7 +2,86 @@
 
 [中文](README_zh.md)
 
-Use Nstdata Crawl MCP to read websites, track competitor pricing, compare financial filings or audit a site’s SEO. Install any of the 17 workflows below in an agent that supports skills.
+Use Nstdata Crawl MCP to read websites, track competitor pricing, compare financial filings or audit a site’s SEO. Install any of the 17 skills below in an agent that supports skills.
+
+[Connect hosted MCP](#connect-hosted-mcp-with-a-prompt) · [Capabilities](#capabilities) · [17 skills](#skill-catalog) · [Install skills](#install-skills)
+
+## Connect hosted MCP with a prompt
+
+Paste this into your agent to set up the hosted connection in its current client:
+
+```text
+Connect Nstdata Crawl MCP in this client using the instructions at
+https://raw.githubusercontent.com/nstdata-ai/nstdata-skills/main/nstdata-mcp-onboarding/SKILL.md
+```
+
+The [onboarding skill](nstdata-mcp-onboarding/SKILL.md) helps the agent register the hosted endpoint and check tool availability. When the browser opens, sign in to Nstdata if prompted, confirm your **Billing workspace**, then select **Authorize and return**. Account sign-in requires no API key. To connect with a key you already have, choose **Use an existing API Key** on the same page.
+
+You can also read the setup instructions in a terminal.
+
+```sh
+curl -fsSL https://github.com/nstdata-ai/nstdata-skills/raw/main/nstdata-mcp-onboarding/SKILL.md
+```
+
+The terminal command displays the instructions. After connecting, use [`nstdata-web-scraping`](nstdata-web-scraping/SKILL.md) for everyday Crawl workflows.
+
+## Capabilities
+
+Skills provide instructions for the agent. All 17 use its existing Nstdata Crawl MCP connection and authorization. Scrape and Site-Wide Crawl are available today. Map and Search are upcoming capabilities.
+
+| Capability | What the agent can do |
+| --- | --- |
+| Single-page scrape | Fetch one URL synchronously or submit it asynchronously and retrieve the result by task ID. For several known URLs, submit one job per URL and run them concurrently within the service limits. |
+| Site-wide crawl | Follow internal links from a seed URL. Bound the crawl with `maxDepth`, `maxPages`, `includeUrls` and `excludeUrls`, then check progress and page through the results using the returned cursor. |
+| Site mapping (Map) · **Coming soon** | Discover page URLs from a site’s entry point so you can choose which pages to scrape. |
+| Web search (Search) · **Coming soon** | Find relevant web pages by keyword and select results to scrape. |
+| Request settings | Set the proxy exit country or region, supply custom request headers and pass cookies for content the session is authorized to access. |
+| Page interactions | Run actions in order before extraction. Click to expand product specifications, fill a field or scroll to load more items. |
+| Content extraction and cleanup | Use `onlyMainContent` for the main text, `includeTags` and `excludeTags` to filter HTML tags, `targetSelector` to select a region and `removeSelectors` to remove elements such as ads or navigation. |
+| Output formats | Request Markdown, HTML, raw data, links, a screenshot or a PDF. Read large results from their returned references in chunks. Page metadata can include the title, language and HTTP status. |
+| Dynamic rendering | Use `jsRender` to run page JavaScript and wait for a duration or a matching element before extracting dynamically loaded content. |
+| Task scheduling and retries | The Crawl platform schedules concurrent tasks by priority, controls request rates and can retry transient network failures. Set the scrape timeout with `timeout`. Once you have a task ID, use it to check progress instead of submitting the job again. |
+
+<a id="workflow-catalog"></a>
+
+## Skill catalog
+
+### Web pages and developer docs
+
+| Skill | What you can ask for |
+| --- | --- |
+| [nstdata-web-scraping](nstdata-web-scraping/SKILL.md) | Read a page as Markdown or crawl a section. Resume an existing task by ID. |
+| [nstdata-build-crawl](nstdata-build-crawl/SKILL.md) | Add URL-to-Markdown to an application with async task recovery. |
+| [nstdata-read-docs](nstdata-read-docs/SKILL.md) | Find the setting and a code example for a specific library version. |
+| [nstdata-docs-export](nstdata-docs-export/SKILL.md) | Save a documentation section as Markdown files with a source manifest. |
+
+### Website and product comparisons
+
+| Skill | What you can ask for |
+| --- | --- |
+| [nstdata-seo-audit](nstdata-seo-audit/SKILL.md) | Check titles, descriptions, H1s, canonicals and internal links. Get fixes tied to individual pages. |
+| [nstdata-brand-assets](nstdata-brand-assets/SKILL.md) | Collect a company’s logo, colors and fonts from its official site. |
+| [nstdata-regional-page-check](nstdata-regional-page-check/SKILL.md) | Compare the language, currency and offers shown by the same URL in different markets. |
+| [nstdata-pricing-changes](nstdata-pricing-changes/SKILL.md) | Save a SaaS pricing baseline and compare plan fees and allowances on a later visit. |
+| [nstdata-product-scout](nstdata-product-scout/SKILL.md) | Compare product editions or regional store prices and download an HTML report. |
+
+### News, releases and financials
+
+| Skill | What you can ask for |
+| --- | --- |
+| [nstdata-news-coverage](nstdata-news-coverage/SKILL.md) | Collect dated stories for a period, deduplicate them and link to the originals. |
+| [nstdata-changelog-digest](nstdata-changelog-digest/SKILL.md) | Summarize releases in a date range from official changelogs. |
+| [nstdata-markets-and-filings](nstdata-markets-and-filings/SKILL.md) | Compare revenue, net income and year-over-year changes from official filings for the same quarter. |
+| [nstdata-video-transcripts](nstdata-video-transcripts/SKILL.md) | Find a passage in a published transcript and cite the timestamp when available. |
+
+### Companies, jobs and places
+
+| Skill | What you can ask for |
+| --- | --- |
+| [nstdata-find-leads](nstdata-find-leads/SKILL.md) | Find named decision-makers at target companies, with published business contact routes where available. |
+| [nstdata-business-contacts](nstdata-business-contacts/SKILL.md) | Find the official sales, partnerships or press inbox, phone number or contact form. |
+| [nstdata-job-postings](nstdata-job-postings/SKILL.md) | Shortlist openings by role and location and verify remote-work terms in the listing. |
+| [nstdata-store-locations](nstdata-store-locations/SKILL.md) | List a brand’s branches in a city with addresses, opening hours and published holiday exceptions. |
 
 ## Install skills
 
@@ -82,78 +161,9 @@ npx -y skills add nstdata-ai/nstdata-skills --agent cursor --global --yes \
 
 Open a new chat and try “Use Nstdata to read https://example.com/ as Markdown.” To remove a skill later, use the [command for its installation scope](#update-or-remove).
 
-## Workflow catalog
-
-### Web pages and developer docs
-
-| Skill | What you can ask for |
-| --- | --- |
-| [nstdata-web-scraping](nstdata-web-scraping/SKILL.md) | Read a page as Markdown or crawl a section. Resume an existing task by ID. |
-| [nstdata-build-crawl](nstdata-build-crawl/SKILL.md) | Add URL-to-Markdown to an application with async task recovery. |
-| [nstdata-read-docs](nstdata-read-docs/SKILL.md) | Find the setting and a code example for a specific library version. |
-| [nstdata-docs-export](nstdata-docs-export/SKILL.md) | Save a documentation section as Markdown files with a source manifest. |
-
-### Website and product comparisons
-
-| Skill | What you can ask for |
-| --- | --- |
-| [nstdata-seo-audit](nstdata-seo-audit/SKILL.md) | Check titles, descriptions, H1s, canonicals and internal links. Get fixes tied to individual pages. |
-| [nstdata-brand-assets](nstdata-brand-assets/SKILL.md) | Collect a company’s logo, colors and fonts from its official site. |
-| [nstdata-regional-page-check](nstdata-regional-page-check/SKILL.md) | Compare the language, currency and offers shown by the same URL in different markets. |
-| [nstdata-pricing-changes](nstdata-pricing-changes/SKILL.md) | Save a SaaS pricing baseline and compare plan fees and allowances on a later visit. |
-| [nstdata-product-scout](nstdata-product-scout/SKILL.md) | Compare product editions or regional store prices and download an HTML report. |
-
-### News, releases and financials
-
-| Skill | What you can ask for |
-| --- | --- |
-| [nstdata-news-coverage](nstdata-news-coverage/SKILL.md) | Collect dated stories for a period, deduplicate them and link to the originals. |
-| [nstdata-changelog-digest](nstdata-changelog-digest/SKILL.md) | Summarize releases in a date range from official changelogs. |
-| [nstdata-markets-and-filings](nstdata-markets-and-filings/SKILL.md) | Compare revenue, net income and year-over-year changes from official filings for the same quarter. |
-| [nstdata-video-transcripts](nstdata-video-transcripts/SKILL.md) | Find a passage in a published transcript and cite the timestamp when available. |
-
-### Companies, jobs and places
-
-| Skill | What you can ask for |
-| --- | --- |
-| [nstdata-find-leads](nstdata-find-leads/SKILL.md) | Find named decision-makers at target companies, with published business contact routes where available. |
-| [nstdata-business-contacts](nstdata-business-contacts/SKILL.md) | Find the official sales, partnerships or press inbox, phone number or contact form. |
-| [nstdata-job-postings](nstdata-job-postings/SKILL.md) | Shortlist openings by role and location and verify remote-work terms in the listing. |
-| [nstdata-store-locations](nstdata-store-locations/SKILL.md) | List a brand’s branches in a city with addresses, opening hours and published holiday exceptions. |
-
 ## Compare product prices
 
 Use Product Scout to check regional listings, compare editions in local currency and download an English HTML report with store evidence. [Installation and example prompt](nstdata-product-scout/README.md) · [Black Friday walkthrough](examples/black-friday/Black-Friday-Price-Watch.md)
-
-## Connect hosted MCP with a prompt
-
-Paste this into your agent to set up the hosted connection in its current client:
-
-```text
-Connect Nstdata Crawl MCP in this client using the instructions at
-https://raw.githubusercontent.com/nstdata-ai/nstdata-skills/main/nstdata-mcp-onboarding/SKILL.md
-```
-
-The [onboarding skill](nstdata-mcp-onboarding/SKILL.md) helps the agent register the hosted endpoint and check tool availability. When the browser opens, sign in to Nstdata if prompted, confirm your **Billing workspace**, then select **Authorize and return**. Account sign-in requires no API key. To connect with a key you already have, choose **Use an existing API Key** on the same page.
-
-You can also read the setup instructions in a terminal.
-
-```sh
-curl -fsSL https://github.com/nstdata-ai/nstdata-skills/raw/main/nstdata-mcp-onboarding/SKILL.md
-```
-
-The terminal command displays the instructions. After connecting, use [`nstdata-web-scraping`](nstdata-web-scraping/SKILL.md) for everyday Crawl workflows.
-
-## Capabilities
-
-| Workflow | Behavior |
-|---|---|
-| Single page | Submit once and retrieve the requested content, including Markdown. |
-| Async task | Resume an existing task by ID without submitting it again. |
-| Bounded site crawl | Collect pages within the authorized scope and follow real pagination cursors. |
-| Referenced content | Read returned references in chunks and report partial or truncated content. |
-
-The skill supplies instructions. It uses your configured Nstdata MCP server and existing authorization; it does not install a server or provide API credentials.
 
 ## Get started
 

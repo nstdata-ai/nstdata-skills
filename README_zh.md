@@ -2,7 +2,88 @@
 
 [English](README.md)
 
-用自然语言调用 Nstdata Crawl MCP，读取网页、追踪竞品套餐、核对财报或审查网站 SEO。下方 17 个工作流均可单独安装。
+用自然语言调用 Nstdata Crawl MCP，读取网页、追踪竞品套餐、核对财报或审查网站 SEO。下方 17 个技能均可单独安装。
+
+[接入云 MCP](#用一句话接入云托管-mcp) · [支持的能力](#支持的能力) · [17 个技能](#技能目录) · [安装技能](#安装-skills)
+
+## 用一句话接入云托管 MCP
+
+复制下面这句话到你正在使用的 Agent：
+
+```text
+请按下面的说明在当前客户端接入 Nstdata Crawl MCP：
+https://raw.githubusercontent.com/nstdata-ai/nstdata-skills/main/nstdata-mcp-onboarding/SKILL.md
+```
+
+[接入 Skill](nstdata-mcp-onboarding/SKILL.md) 会指导 Agent 添加云托管 MCP 并检查工具是否可用。浏览器打开 Nstdata 授权页后，按提示登录账号，确认 **Billing workspace**（本次抓取消耗额度的工作区），再点击 **Authorize and return** 返回客户端。账号授权无需填写 API Key。已有 Crawl API Key 的用户也可以在同一页选择 **Use an existing API Key**。
+
+也可以在终端运行下面的命令查看接入说明。
+
+```sh
+curl -fsSL https://github.com/nstdata-ai/nstdata-skills/raw/main/nstdata-mcp-onboarding/SKILL.md
+```
+
+这条终端命令会显示说明。接入后，日常抓取和任务接续可使用 [`nstdata-web-scraping`](nstdata-web-scraping/SKILL.md)。
+
+<a id="功能"></a>
+
+## 支持的能力
+
+技能为 Agent 提供操作指引。17 个技能均复用已有的 Nstdata Crawl MCP 连接和授权。单页抓取和站点抓取已可用，站点映射（Map）和网页搜索（Search）即将推出。
+
+| 能力 | Agent 可以做什么 |
+| --- | --- |
+| 单页抓取（Scrape） | 抓取指定 URL，可以同步获取结果，也可以异步提交后凭任务 ID 查询。对多个已知 URL，可逐个提交任务，在服务限额内并发抓取。 |
+| 站点抓取（Site-Wide Crawl） | 从入口 URL 沿站内链接发现并抓取页面。用 `maxDepth`、`maxPages`、`includeUrls` 和 `excludeUrls` 限定深度、页数和 URL 范围，随后查看进度，按返回的游标分页读取结果。 |
+| 站点映射（Map）· **即将推出** | 从站点入口发现页面 URL，列出链接，供用户选择要抓取的页面。 |
+| 网页搜索（Search）· **即将推出** | 按关键词查找相关网页，从搜索结果中选择要抓取的页面。 |
+| 访问环境配置 | 指定代理出口国家或地区，自定义请求头，传入 Cookie 以读取当前会话有权访问的内容。 |
+| 页面交互 | 提取前按顺序执行操作，例如点击展开商品规格、填写字段或滚动加载更多条目。 |
+| 正文提取与清洗 | 用 `onlyMainContent` 提取正文，使用 `includeTags` 和 `excludeTags` 筛选 HTML 标签，用 `targetSelector` 选定区域，用 `removeSelectors` 移除广告或导航等元素。 |
+| 多格式输出 | 可请求 Markdown、HTML、原始数据、链接列表、截图或 PDF。大结果可按返回的引用分块读取。页面元数据可包含标题、语言和 HTTP 状态码。 |
+| 动态页面渲染 | 使用 `jsRender` 运行页面 JavaScript，等待指定时长或目标元素出现，再提取动态加载的内容。 |
+| 任务调度与重试 | Crawl 平台按优先级调度并发任务、控制请求速率，并可自动重试临时网络故障。用 `timeout` 设置抓取超时。拿到任务 ID 后，用该 ID 查询进度，避免重复提交。 |
+
+<a id="工作流目录"></a>
+
+## 技能目录
+
+### 网页与开发文档
+
+| Skill | 用途 |
+| --- | --- |
+| [nstdata-web-scraping](nstdata-web-scraping/SKILL.md) | 读取单页 Markdown 或抓取指定栏目，可凭任务 ID 接续。 |
+| [nstdata-build-crawl](nstdata-build-crawl/SKILL.md) | 为应用接入 URL 转 Markdown，处理异步任务和长正文续读。 |
+| [nstdata-read-docs](nstdata-read-docs/SKILL.md) | 从指定版本的官方文档查参数、代码示例和原文。 |
+| [nstdata-docs-export](nstdata-docs-export/SKILL.md) | 把文档栏目导出为本地 Markdown，并附原始页面清单。 |
+
+### 网站检查与产品对比
+
+| Skill | 用途 |
+| --- | --- |
+| [nstdata-seo-audit](nstdata-seo-audit/SKILL.md) | 检查标题、描述、H1、canonical 和站内链接，给出逐页证据和修改建议。 |
+| [nstdata-brand-assets](nstdata-brand-assets/SKILL.md) | 从企业官网提取 Logo、配色和字体，保留素材出处。 |
+| [nstdata-regional-page-check](nstdata-regional-page-check/SKILL.md) | 对比同一网址在不同市场展示的语言、货币和优惠。 |
+| [nstdata-pricing-changes](nstdata-pricing-changes/SKILL.md) | 保存 SaaS 定价基线，复查时逐项对比套餐价格和额度。 |
+| [nstdata-product-scout](nstdata-product-scout/SKILL.md) | 比较商品版本或不同地区的售价，下载 HTML 比价报告。 |
+
+### 新闻、产品更新与财报
+
+| Skill | 用途 |
+| --- | --- |
+| [nstdata-news-coverage](nstdata-news-coverage/SKILL.md) | 汇总指定时段的新闻，按日期排序、去重并附原文。 |
+| [nstdata-changelog-digest](nstdata-changelog-digest/SKILL.md) | 从官方更新日志整理指定时段的版本变化和影响。 |
+| [nstdata-markets-and-filings](nstdata-markets-and-filings/SKILL.md) | 用同季度的官方财报比较营收、净利润和同比变化。 |
+| [nstdata-video-transcripts](nstdata-video-transcripts/SKILL.md) | 从已发布的逐字稿中定位原话，在有时间信息时附上时间点。 |
+
+### 公司、招聘与门店
+
+| Skill | 用途 |
+| --- | --- |
+| [nstdata-find-leads](nstdata-find-leads/SKILL.md) | 从目标公司官网查找具名负责人、职位和已公开的商务联系渠道。 |
+| [nstdata-business-contacts](nstdata-business-contacts/SKILL.md) | 查找销售、合作或媒体团队公开的邮箱、电话或联系表单。 |
+| [nstdata-job-postings](nstdata-job-postings/SKILL.md) | 按岗位和地点筛选招聘信息，到职位详情核对远程办公条件。 |
+| [nstdata-store-locations](nstdata-store-locations/SKILL.md) | 按城市列出品牌门店的地址、营业时间和官网标注的节假日例外。 |
 
 ## 安装 skills
 
@@ -81,78 +162,9 @@ npx -y skills add nstdata-ai/nstdata-skills --agent cursor --global --yes \
 
 打开新对话，试试“用 Nstdata 把 https://example.com/ 读成 Markdown”。需要卸载时，使用[与安装范围对应的命令](#更新或移除)。
 
-## 工作流目录
-
-### 网页与开发文档
-
-| Skill | 用途 |
-| --- | --- |
-| [nstdata-web-scraping](nstdata-web-scraping/SKILL.md) | 读取单页 Markdown 或抓取指定栏目，可凭任务 ID 接续。 |
-| [nstdata-build-crawl](nstdata-build-crawl/SKILL.md) | 为应用接入 URL 转 Markdown，处理异步任务和长正文续读。 |
-| [nstdata-read-docs](nstdata-read-docs/SKILL.md) | 从指定版本的官方文档查参数、代码示例和原文。 |
-| [nstdata-docs-export](nstdata-docs-export/SKILL.md) | 把文档栏目导出为本地 Markdown，并附原始页面清单。 |
-
-### 网站检查与产品对比
-
-| Skill | 用途 |
-| --- | --- |
-| [nstdata-seo-audit](nstdata-seo-audit/SKILL.md) | 检查标题、描述、H1、canonical 和站内链接，给出逐页证据和修改建议。 |
-| [nstdata-brand-assets](nstdata-brand-assets/SKILL.md) | 从企业官网提取 Logo、配色和字体，保留素材出处。 |
-| [nstdata-regional-page-check](nstdata-regional-page-check/SKILL.md) | 对比同一网址在不同市场展示的语言、货币和优惠。 |
-| [nstdata-pricing-changes](nstdata-pricing-changes/SKILL.md) | 保存 SaaS 定价基线，复查时逐项对比套餐价格和额度。 |
-| [nstdata-product-scout](nstdata-product-scout/SKILL.md) | 比较商品版本或不同地区的售价，下载 HTML 比价报告。 |
-
-### 新闻、产品更新与财报
-
-| Skill | 用途 |
-| --- | --- |
-| [nstdata-news-coverage](nstdata-news-coverage/SKILL.md) | 汇总指定时段的新闻，按日期排序、去重并附原文。 |
-| [nstdata-changelog-digest](nstdata-changelog-digest/SKILL.md) | 从官方更新日志整理指定时段的版本变化和影响。 |
-| [nstdata-markets-and-filings](nstdata-markets-and-filings/SKILL.md) | 用同季度的官方财报比较营收、净利润和同比变化。 |
-| [nstdata-video-transcripts](nstdata-video-transcripts/SKILL.md) | 从已发布的逐字稿中定位原话，在有时间信息时附上时间点。 |
-
-### 公司、招聘与门店
-
-| Skill | 用途 |
-| --- | --- |
-| [nstdata-find-leads](nstdata-find-leads/SKILL.md) | 从目标公司官网查找具名负责人、职位和已公开的商务联系渠道。 |
-| [nstdata-business-contacts](nstdata-business-contacts/SKILL.md) | 查找销售、合作或媒体团队公开的邮箱、电话或联系表单。 |
-| [nstdata-job-postings](nstdata-job-postings/SKILL.md) | 按岗位和地点筛选招聘信息，到职位详情核对远程办公条件。 |
-| [nstdata-store-locations](nstdata-store-locations/SKILL.md) | 按城市列出品牌门店的地址、营业时间和官网标注的节假日例外。 |
-
 ## 跨市场商品查价
 
 用 Product Scout 比较同一商品在不同市场的售价，或查看同一市场里两个版本的差价。结果保留当地币种、查价时间和商店链接，支持下载英文交互式 HTML 报告。[安装与示例提示词](nstdata-product-scout/README_zh.md) · [黑五查价实例](examples/black-friday/Black-Friday-Price-Watch.md)
-
-## 用一句话接入云托管 MCP
-
-复制下面这句话到你正在使用的 Agent：
-
-```text
-请按下面的说明在当前客户端接入 Nstdata Crawl MCP：
-https://raw.githubusercontent.com/nstdata-ai/nstdata-skills/main/nstdata-mcp-onboarding/SKILL.md
-```
-
-[接入 Skill](nstdata-mcp-onboarding/SKILL.md) 会指导 Agent 添加云托管 MCP 并检查工具是否可用。浏览器打开 Nstdata 授权页后，按提示登录账号，确认 **Billing workspace**（本次抓取消耗额度的工作区），再点击 **Authorize and return** 返回客户端。账号授权无需填写 API Key。已有 Crawl API Key 的用户也可以在同一页选择 **Use an existing API Key**。
-
-也可以在终端运行下面的命令查看接入说明。
-
-```sh
-curl -fsSL https://github.com/nstdata-ai/nstdata-skills/raw/main/nstdata-mcp-onboarding/SKILL.md
-```
-
-这条终端命令会显示说明。接入后，日常抓取和任务接续可使用 [`nstdata-web-scraping`](nstdata-web-scraping/SKILL.md)。
-
-## 功能
-
-| 工作流 | 行为 |
-|---|---|
-| 单页抓取 | 只提交一次，读取 Markdown 等所需内容。 |
-| 异步任务接续 | 使用已有任务 ID 继续查询，不重复提交。 |
-| 有界整站抓取 | 在授权范围内收集页面，沿实际返回的游标分页。 |
-| 引用正文读取 | 分块读取返回的引用，明确标注部分内容和服务截断。 |
-
-Skill 提供操作指令，复用你已配置的 Nstdata MCP 和已有授权；不安装服务，也不提供 API 凭据。
 
 ## 快速开始
 
