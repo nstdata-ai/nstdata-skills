@@ -2,9 +2,31 @@
 
 [中文](README_zh.md)
 
-Use Nstdata Crawl MCP to read websites, track competitor pricing, compare financial filings or audit a site’s SEO. Install any of the 17 skills below in an agent that supports skills.
+Use Nstdata Crawl MCP to scrape a page, crawl a site section, render dynamic content, and export Markdown, HTML, screenshots or PDFs. The 17 independently installable skills use these capabilities for tasks such as exporting documentation, comparing regional prices and auditing SEO.
 
-[Connect hosted MCP](#connect-hosted-mcp-with-a-prompt) · [Capabilities](#capabilities) · [17 skills](#skill-catalog) · [Install skills](#install-skills)
+[Capabilities](#capabilities) · [Connect hosted MCP](#connect-hosted-mcp-with-a-prompt) · [17 skills](#skill-catalog) · [Install skills](#install-skills)
+
+## Capabilities
+
+### Available now
+
+| Capability | What the agent can do |
+| --- | --- |
+| Single-page scrape | Fetch one URL synchronously or submit it asynchronously and retrieve the result by task ID. For several known URLs, submit one job per URL and run them concurrently within the service limits. |
+| Site-wide crawl | Follow internal links from a seed URL. Bound the crawl with `maxDepth`, `maxPages`, `includeUrls` and `excludeUrls`, then check progress and page through the results using the returned cursor. |
+| Request settings | Set the proxy exit country or region, supply custom request headers and pass cookies for content the session is authorized to access. |
+| Page interactions | Run actions in order before extraction. Click to expand product specifications, fill a field or scroll to load more items. |
+| Content extraction and cleanup | Use `onlyMainContent` for the main text, `includeTags` and `excludeTags` to filter HTML tags, `targetSelector` to select a region and `removeSelectors` to remove elements such as ads or navigation. |
+| Output formats | Request Markdown, HTML, raw data, links, a screenshot or a PDF. Read large results from their returned references in chunks. Page metadata can include the title, language and HTTP status. |
+| Dynamic rendering | Use `jsRender` to run page JavaScript and wait for a duration or a matching element before extracting dynamically loaded content. |
+| Task scheduling and retries | The Crawl platform schedules concurrent tasks by priority, controls request rates and can retry transient network failures. Set the scrape timeout with `timeout`. Once you have a task ID, use it to check progress instead of submitting the job again. |
+
+### Coming soon
+
+| Capability | Planned use |
+| --- | --- |
+| Site mapping (Map) | Discover page URLs from a site’s entry point so you can choose which pages to scrape. |
+| Web search (Search) | Find relevant web pages by keyword and select results to scrape. |
 
 ## Connect hosted MCP with a prompt
 
@@ -24,23 +46,6 @@ curl -fsSL https://github.com/nstdata-ai/nstdata-skills/raw/main/nstdata-mcp-onb
 ```
 
 The terminal command displays the instructions. After connecting, use [`nstdata-web-scraping`](nstdata-web-scraping/SKILL.md) for everyday Crawl workflows.
-
-## Capabilities
-
-Skills provide instructions for the agent. All 17 use its existing Nstdata Crawl MCP connection and authorization. Scrape and Site-Wide Crawl are available today. Map and Search are upcoming capabilities.
-
-| Capability | What the agent can do |
-| --- | --- |
-| Single-page scrape | Fetch one URL synchronously or submit it asynchronously and retrieve the result by task ID. For several known URLs, submit one job per URL and run them concurrently within the service limits. |
-| Site-wide crawl | Follow internal links from a seed URL. Bound the crawl with `maxDepth`, `maxPages`, `includeUrls` and `excludeUrls`, then check progress and page through the results using the returned cursor. |
-| Site mapping (Map) · **Coming soon** | Discover page URLs from a site’s entry point so you can choose which pages to scrape. |
-| Web search (Search) · **Coming soon** | Find relevant web pages by keyword and select results to scrape. |
-| Request settings | Set the proxy exit country or region, supply custom request headers and pass cookies for content the session is authorized to access. |
-| Page interactions | Run actions in order before extraction. Click to expand product specifications, fill a field or scroll to load more items. |
-| Content extraction and cleanup | Use `onlyMainContent` for the main text, `includeTags` and `excludeTags` to filter HTML tags, `targetSelector` to select a region and `removeSelectors` to remove elements such as ads or navigation. |
-| Output formats | Request Markdown, HTML, raw data, links, a screenshot or a PDF. Read large results from their returned references in chunks. Page metadata can include the title, language and HTTP status. |
-| Dynamic rendering | Use `jsRender` to run page JavaScript and wait for a duration or a matching element before extracting dynamically loaded content. |
-| Task scheduling and retries | The Crawl platform schedules concurrent tasks by priority, controls request rates and can retry transient network failures. Set the scrape timeout with `timeout`. Once you have a task ID, use it to check progress instead of submitting the job again. |
 
 <a id="workflow-catalog"></a>
 
